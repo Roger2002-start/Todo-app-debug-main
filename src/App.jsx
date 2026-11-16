@@ -1,4 +1,5 @@
-import { useMemo, useState } from "react";
+import React, { useMemo, useState } from "react";
+// import React from "react";{ useMemo, useState } from "react";
 import TodoFilters from "./components/TodoFilters";
 import TodoForm from "./components/TodoForm";
 import TodoList from "./components/TodoList";
@@ -17,7 +18,7 @@ export default function App() {
     completed: todos.filter((todo) => todo.completed).length,
   };
 
-  const remaining = todos.filter((todo) => todo.completed).length;
+  const remaining = todos.filter((todo) => !todo.completed).length;
 
   const visible = useMemo(() => {
     const needle = query.trim();
@@ -88,3 +89,4 @@ export default function App() {
     </main>
   );
 }
+
