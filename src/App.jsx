@@ -1,5 +1,4 @@
 import React, { useMemo, useState } from "react";
-// import React from "react";{ useMemo, useState } from "react";
 import TodoFilters from "./components/TodoFilters";
 import TodoForm from "./components/TodoForm";
 import TodoList from "./components/TodoList";
@@ -20,17 +19,24 @@ export default function App() {
 
   const remaining = todos.filter((todo) => !todo.completed).length;
 
-  const visible = useMemo(() => {
-    const needle = query.trim();
+ 
+const visible = useMemo(() => {
+  const needle = query.trim().toLowerCase();
 
-    return todos.filter((todo) => {
-      if (filter === "active" && !todo.completed) return false;
-      if (filter === "completed" && todo.completed) return false;
-      if (needle && !todo.text.includes(needle)) return false;
-      return true;
-    });
-  }, [todos, filter, query]);
+  return todos.filter((todo) => {
+    if (filter === "active" && todo.completed) return false;
+    if (filter === "completed" && !todo.completed) return false;
 
+    if (
+      needle &&
+      !todo.text.toLowerCase().includes(needle)
+    ) {
+      return false;
+    }
+
+    return true;
+  });
+}, [todos, filter, query]);
   const emptyLabel =
     todos.length === 0 ? "Nothing on the list yet." : "No tasks match this view.";
 
